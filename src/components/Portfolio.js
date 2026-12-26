@@ -17,6 +17,12 @@ import { FaLinkedinIn } from "react-icons/fa";
 
 import ProjectsCarousel3D from "./3d/ProjectsCarousel3D";
 import SkillsDashboard from "./SkillsDashboard";
+import {
+  WORK_PILLARS,
+  WORK_EXPERIENCE,
+  EDUCATION_TIMELINE,
+  PROJECTS,
+} from "../data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,19 +45,18 @@ const devWisdom = [
   "SELECT sanity FROM dev WHERE remaining > 0; — 0 rows returned 🗄️",
 ];
 
-
-
-
-
 /* ── CountUp stat item ── */
 function StatItem({ num, label }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!ref.current) return;
     const isInf = num === "∞";
-    const hasPlus = num.includes("+");
-    const raw = parseFloat(num);
-    if (isInf) return; // static
+    if (isInf) return;
+    const match = String(num).match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) return;
+    const raw = parseFloat(match[1]);
+    const decimals = match[1].includes(".") ? match[1].split(".")[1].length : 0;
+    const suffix = match[2] || "";
     const obj = { val: 0 };
     const ctx = gsap.context(() => {
       gsap.to(obj, {
@@ -60,7 +65,10 @@ function StatItem({ num, label }) {
         ease: "power1.out",
         scrollTrigger: { trigger: ref.current, start: "top 88%", toggleActions: "play none none none" },
         onUpdate() {
-          if (ref.current) ref.current.textContent = Math.round(obj.val) + (hasPlus ? "+" : "");
+          if (ref.current) {
+            const valStr = decimals > 0 ? obj.val.toFixed(decimals) : Math.round(obj.val);
+            ref.current.textContent = valStr + suffix;
+          }
         },
       });
     });
@@ -74,7 +82,7 @@ function StatItem({ num, label }) {
   );
 }
 
-/* ── Hero name letter-by-letter reveal ── */
+/* ── Hero name ── */
 function HeroName() {
   return (
     <h1 className="hero-name gsap-hero-el">
@@ -104,14 +112,14 @@ function SectionTitle({ children, className = "" }) {
 }
 
 /* ── Timeline card with 3D slide-in ── */
-function TimelineCard({ date, title, org, bullets, tags, delay = 0 }) {
+function TimelineCard({ date, title, org, summary, kpis, bullets, tags, delay = 0 }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!ref.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
-        { opacity: 0, x: -40, rotationY: -15, transformPerspective: 800 },
+        { opacity: 0, x: -40, rotationY: -12, transformPerspective: 800 },
         {
           opacity: 1, x: 0, rotationY: 0, duration: 0.8, ease: "power3.out", delay,
           scrollTrigger: { trigger: ref.current, start: "top 88%", toggleActions: "play none none none" },
@@ -126,12 +134,26 @@ function TimelineCard({ date, title, org, bullets, tags, delay = 0 }) {
         <div className="timeline-date">{date}</div>
         <div className="timeline-title">{title}</div>
         <div className="timeline-org">{org}</div>
+
+        {summary && <p className="timeline-summary">{summary}</p>}
+
+        {kpis && kpis.length > 0 && (
+          <div className="work-kpi-strip">
+            {kpis.map((kpi) => (
+              <div key={kpi.label} className="work-kpi-pill">
+                <span className="work-kpi-val">{kpi.value}</span>
+                <span className="work-kpi-lbl">{kpi.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
         <ul className="timeline-desc">
           {bullets.map((b, i) => <li key={i}>{b}</li>)}
         </ul>
         {tags && (
           <div className="timeline-tags">
-            {tags.map(t => <span key={t} className="project-tag">{t}</span>)}
+            {tags.map((t) => <span key={t} className="project-tag">{t}</span>)}
           </div>
         )}
       </div>
@@ -141,10 +163,10 @@ function TimelineCard({ date, title, org, bullets, tags, delay = 0 }) {
 
 /* ══ MAIN PORTFOLIO COMPONENT ══ */
 function Portfolio() {
-  const [wisdomIdx,  setWisdomIdx]  = useState(0);
+  const [wisdomIdx, setWisdomIdx] = useState(0);
   const [showWisdom, setShowWisdom] = useState(false);
 
-  const heroTextRef = useRef(null);
+  const heroRowRef = useRef(null);
   const aboutCardRef = useRef(null);
 
   const nextWisdom = () => {
@@ -152,14 +174,14 @@ function Portfolio() {
     setShowWisdom(true);
   };
 
-  /* ── Hero text entrance ── */
+  /* ── Hero entrance (text + artwork) ── */
   useEffect(() => {
-    if (!heroTextRef.current) return;
-    const els = heroTextRef.current.querySelectorAll(".gsap-hero-el");
+    if (!heroRowRef.current) return;
+    const els = heroRowRef.current.querySelectorAll(".gsap-hero-el");
     gsap.fromTo(
       els,
       { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12, delay: 0.1 }
+      { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.1, delay: 0.1 }
     );
   }, []);
 
@@ -175,7 +197,6 @@ function Portfolio() {
           scrollTrigger: { trigger: aboutCardRef.current, start: "top 85%", toggleActions: "play none none none" },
         }
       );
-      /* paragraph stagger inside the card */
       const paras = aboutCardRef.current.querySelectorAll("p, .about-list li, .hindi-quote");
       gsap.fromTo(
         paras,
@@ -197,6 +218,7 @@ function Portfolio() {
           className="video-background"
           autoPlay
           muted
+          loop
           playsInline
         >
           <source src={getVideoPath()} type="video/mp4" />
@@ -212,10 +234,10 @@ function Portfolio() {
       ══════════════════════════════ */}
       <section id="home" className="hero-section">
         <Container style={{ position: "relative", zIndex: 2 }}>
-          <Row className="hero-row align-items-center">
-            <Col md={12} className="hero-text" ref={heroTextRef}>
+          <Row className="hero-row align-items-center" ref={heroRowRef}>
+            <Col md={12} className="hero-text">
               <span className="hero-tag gsap-hero-el">
-                software_engineer --org="Cognizant" --mode="surviving"
+                software_engineer --org="Cognizant" --builds="AI + Java + Flutter"
               </span>
 
               <h2 className="hero-greeting gsap-hero-el">
@@ -245,14 +267,15 @@ function Portfolio() {
                 <a href={pdf} target="_blank" rel="noreferrer" className="btn-primary-custom">
                   <AiOutlineDownload /> Download Resume
                 </a>
-                <a href="#contact" className="btn-outline-custom">./contact.sh 💬</a>
+                <a href="#work" className="btn-outline-custom">./explore_work.sh 🚀</a>
               </div>
 
               <div className="hero-stats gsap-hero-el">
                 {[
-                  { num: "5+",  label: "Years Exp." },
-                  { num: "10+", label: "Projects" },
-                  { num: "∞",   label: "Bugs Created" },
+                  { num: "5+", label: "Years Exp." },
+                  { num: `${PROJECTS.length}+`, label: "Shipped Builds" },
+                  { num: "99.9%", label: "Prod Uptime" },
+                  { num: "∞", label: "Bugs Fixed" },
                 ].map(({ num, label }) => (
                   <StatItem key={label} num={num} label={label} />
                 ))}
@@ -275,22 +298,23 @@ function Portfolio() {
             <Col md={10} className="mx-auto">
               <div className="about-card about-card-3d" ref={aboutCardRef}>
                 <p>Hi! I'm <span className="green">Mahesh Kumar Dey</span>, from{" "}
-                  <span className="green">Balrampur, Chhattisgarh</span> — a place so peaceful I had to move to
-                  Kolkata just to raise my stress levels. 🗺️</p>
+                  <span className="green">Balrampur / Bhilai, Chhattisgarh</span> — a place so peaceful I had to move to
+                  Kolkata just to raise my stress levels and appreciate filter coffee. 🗺️</p>
                 <p>
-                  Currently surviving as a Software Engineer at{" "}
-                  <span className="green">Cognizant, NewTown, Kolkata</span> — attending stand-ups, writing
-                  Jira comments, and <em>occasionally</em> writing actual code.</p>
+                  By day, I'm a Software Engineer at{" "}
+                  <span className="green">Cognizant, NewTown, Kolkata</span> — building enterprise Java & Spring Boot banking APIs,
+                  automating SOPs & batch pipelines, and guarding production uptime at 99.9%. By night, I'm an obsessive
+                  builder shipping <span className="green">AI agents, LLM proxies, native C++ editor plugins, Flutter apps, Chrome extensions, and 60 FPS automated tech videos</span>.</p>
                 <p>Armed with a B.Tech in CSE from{" "}
                   <span className="green">CSIT Durg</span> — the degree that convinced my parents I wasn't
-                  just "playing on the computer" all along. 🎓</p>
+                  just "playing on the computer" all along (even though I literally built games & VR projects there too). 🎓</p>
                 <p style={{ marginTop: "1rem", color: "var(--text-dim)" }}>
-                  When not pretending to understand Jira tickets:
+                  When I'm not shipping production APIs or wrestling Jira tickets:
                 </p>
                 <ul className="about-list">
-                  <li><ImPointRight /> Writing Quotes <span className="purple-dim">(wisdom nobody asked for)</span></li>
-                  <li><ImPointRight /> Creating Memes <span className="purple-dim">(my true calling, tbh)</span></li>
-                  <li><ImPointRight /> Editing Videos <span className="purple-dim">(I do own a laptop, after all)</span></li>
+                  <li><ImPointRight /> Building Practical AI & Dev Tools <span className="purple-dim">(LLM gateways, C++ Notepad++ plugins, log analyzers, Chrome MV3 extensions)</span></li>
+                  <li><ImPointRight /> Shipping Cross-Platform Apps <span className="purple-dim">(Flutter multi-tenant SaaS, offline puzzle games, zero-cost rural apps)</span></li>
+                  <li><ImPointRight /> Creating Tech Content & Memes <span className="purple-dim">(running autonomous 60 FPS Hindi/Hinglish tech pipelines @imatechboy & @dev_loafer)</span></li>
                 </ul>
 
                 <button className="wisdom-btn" onClick={nextWisdom}>
@@ -304,79 +328,64 @@ function Portfolio() {
       </section>
 
       {/* ══════════════════════════════
-          JOURNEY
+          MY WORK & JOURNEY
       ══════════════════════════════ */}
-      <section id="journey" className="journey-section" style={{ position: "relative", overflow: "hidden" }}>
+      <section id="work" className="journey-section" style={{ position: "relative", overflow: "hidden" }}>
         <Container style={{ position: "relative", zIndex: 2 }}>
           <SectionTitle>
-            My <span className="green">Journey</span>
-            <span className="section-hint"> — the corporate saga</span>
+            My <span className="green">Work</span> & Journey
+            <span className="section-hint"> — enterprise impact, engineering pillars & corporate saga</span>
           </SectionTitle>
-          <Row className="g-4">
 
+          {/* 4 Explained Work Pillars */}
+          <div className="work-pillars-intro">
+            <p className="work-section-lead">
+              From banking-grade Java microservices and SOP automation at Cognizant to decentralized AI swarms, native C++ plugins, and production Flutter apps — here is a clear breakdown of what I engineer and deliver.
+            </p>
+          </div>
+
+          <div className="work-pillars-grid">
+            {WORK_PILLARS.map((pillar) => (
+              <div key={pillar.num} className="work-pillar-card">
+                <div className="work-pillar-head">
+                  <span className="work-pillar-num">{pillar.num}</span>
+                  <h3 className="work-pillar-title">{pillar.title}</h3>
+                </div>
+                <p className="work-pillar-summary">{pillar.summary}</p>
+                <ul className="work-pillar-bullets">
+                  {pillar.highlights.map((h, i) => (
+                    <li key={i}>{h}</li>
+                  ))}
+                </ul>
+                <div className="timeline-tags">
+                  {pillar.tags.map((t) => (
+                    <span key={t} className="project-tag">{t}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <Row className="g-4 mt-2">
             {/* Experience */}
             <Col md={6}>
-              <h3 className="journey-col-title">💼 Work Experience</h3>
+              <h3 className="journey-col-title">💼 Work Experience (5+ Years)</h3>
               <div className="timeline">
-                <TimelineCard
-                  delay={0}
-                  date="Jan 2022 – Present · 4+ yrs"
-                  title="Software Engineer"
-                  org="Cognizant Technology Solutions · Kolkata"
-                  bullets={[
-                    "Production support for enterprise-level Java / Spring Boot applications",
-                    "Developed & maintained RESTful APIs and microservices",
-                    "Built React.js frontends and integrated with backend services",
-                    "Handled incident management, root cause analysis, and L2/L3 support",
-                    "Collaborated across cross-functional teams in agile sprints",
-                    "Wrote Python scripts for automation and data processing",
-                  ]}
-                  tags={["Java", "Spring Boot", "React", "Python", "Oracle DB", "Git"]}
-                />
-                <TimelineCard
-                  delay={0.15}
-                  date="June 2021 – Dec 2021 · 7 mos"
-                  title="Systems Engineer Trainee"
-                  org="Infosys Limited"
-                  bullets={[
-                    "Completed Infosys Foundation Training Program in Java & enterprise technologies",
-                    "Worked on Java-based enterprise application development modules",
-                    "Trained in agile methodologies, SDLC, and software design patterns",
-                    "Collaborated with cross-functional teams on internal delivery projects",
-                  ]}
-                  tags={["Java", "SQL", "Agile", "SDLC", "Spring"]}
-                />
+                {WORK_EXPERIENCE.map((exp, idx) => (
+                  <TimelineCard key={exp.title + exp.org} delay={idx * 0.15} {...exp} />
+                ))}
               </div>
             </Col>
 
-            {/* Education */}
+            {/* Education & Wins */}
             <Col md={6}>
-              <h3 className="journey-col-title">🎓 Education</h3>
+              <h3 className="journey-col-title">🎓 Education, Awards & Community</h3>
               <div className="timeline">
-                <TimelineCard
-                  delay={0.05}
-                  date="2016 – 2020"
-                  title="B.Tech — Computer Science & Engineering"
-                  org="CSIT Durg, Chhattisgarh (CSVTU affiliated)"
-                  bullets={[
-                    "Core subjects: DSA, DBMS, OS, Computer Networks, OOP",
-                    "Developed multiple academic projects in Java & Python",
-                    "Active participant in coding competitions and tech events",
-                  ]}
-                  tags={["Java", "Python", "C/C++", "DBMS", "Networking"]}
-                />
-                <TimelineCard
-                  delay={0.2}
-                  date="2014 – 2015"
-                  title="Higher Secondary — Science (PCM)"
-                  org="Balrampur, Chhattisgarh"
-                  bullets={[
-                    "Physics, Chemistry, Maths — where the real debugging began 🔬",
-                  ]}
-                />
+                {EDUCATION_TIMELINE.map((edu, idx) => (
+                  <TimelineCard key={edu.title} delay={0.05 + idx * 0.15} {...edu} />
+                ))}
               </div>
             </Col>
-
           </Row>
         </Container>
       </section>
@@ -388,20 +397,20 @@ function Portfolio() {
         <Container style={{ position: "relative", zIndex: 2 }}>
           <SectionTitle>
             Professional <span className="green">Skillset</span>
-            <span className="section-hint"> — core languages, frameworks, & tools</span>
+            <span className="section-hint"> — enterprise backend, AI tooling, mobile & desktop</span>
           </SectionTitle>
           <SkillsDashboard />
         </Container>
       </section>
 
       {/* ══════════════════════════════
-          PROJECTS
+          PROJECTS & BUILDS
       ══════════════════════════════ */}
       <section id="projects" className="projects-section">
         <Container>
           <SectionTitle>
-            Featured <span className="green">Projects</span>
-            <span className="section-hint"> — 3D cylinder carousel</span>
+            Shipped <span className="green">Projects</span> & Builds
+            <span className="section-hint"> — genuine GitHub repos, live apps & AI systems (click "Explain Work" for architecture)</span>
           </SectionTitle>
           <ProjectsCarousel3D />
         </Container>

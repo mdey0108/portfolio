@@ -6,18 +6,14 @@ function Type() {
     <Typewriter
       options={{
         strings: [
-          "Production Support Engineer",
+          "Software Engineer · Java & Spring Boot",
+          "AI Agents & LLM Infrastructure Builder 🤖",
+          "Cross-Platform Flutter & Desktop Crafter 📱",
+          "Production Support & 99.9% Uptime Survivor 🛡️",
           "Bug Creator & (Reluctant) Fixer 🐛",
-          "Full Stack Dev_loafer 🛋️",
-          "Corporate Mazdoor 👨‍💼",
-          "Professional Meeting Survivor",
-          "Google-Driven Developer 🔍",
-          "Stack Overflow Copy-Paste Expert",
-          "Friday 5PM Enthusiast 🎉",
+          "Corporate Mazdoor 👨‍💼 & Automation Nerd",
           "Jira Ticket Philosopher 🧘",
-          "404: Work-Life Balance Not Found",
           "git push --force && pray 🙏",
-          "// TODO: write better code",
         ],
         autoStart: true,
         loop: true,

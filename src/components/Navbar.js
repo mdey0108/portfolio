@@ -10,8 +10,8 @@ import { BsTools, BsBriefcase } from "react-icons/bs";
 import { VscCode } from "react-icons/vsc";
 
 function NavBar() {
-  const [isExpanded, setIsExpanded]       = useState(false);
-  const [isScrolled, setIsScrolled]       = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   // Sticky effect
@@ -21,15 +21,17 @@ function NavBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Active section via IntersectionObserver
+  // Active section via IntersectionObserver (rootMargin works reliably on tall sections)
   useEffect(() => {
-    const ids = ["home", "about", "journey", "skills", "projects", "contact"];
+    const ids = ["home", "about", "work", "skills", "projects", "contact"];
     const observers = ids.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;
       const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
-        { threshold: 0.35 }
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSection(id);
+        },
+        { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
       );
       obs.observe(el);
       return obs;
@@ -38,12 +40,12 @@ function NavBar() {
   }, []);
 
   const navItems = [
-    { href: "#home",     text: "Home",     Icon: AiOutlineHome },
-    { href: "#about",    text: "About",    Icon: AiOutlineUser },
-    { href: "#journey",  text: "Journey",  Icon: BsBriefcase },
-    { href: "#skills",   text: "Skills",   Icon: BsTools },
+    { href: "#home", text: "Home", Icon: AiOutlineHome },
+    { href: "#about", text: "About", Icon: AiOutlineUser },
+    { href: "#work", text: "My Work", Icon: BsBriefcase },
+    { href: "#skills", text: "Skills", Icon: BsTools },
     { href: "#projects", text: "Projects", Icon: VscCode },
-    { href: "#contact",  text: "Contact",  Icon: MdOutlineContactMail },
+    { href: "#contact", text: "Contact", Icon: MdOutlineContactMail },
   ];
 
   return (

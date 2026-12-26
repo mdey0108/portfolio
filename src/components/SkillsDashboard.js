@@ -1,12 +1,22 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DiJava, DiJavascript1, DiReact, DiNodejs, DiGit } from "react-icons/di";
-import { SiPython, SiTypescript, SiSpringboot, SiDocker, SiMongodb } from "react-icons/si";
+import { DiJava, DiJavascript1, DiReact, DiNodejs } from "react-icons/di";
+import {
+  SiPython,
+  SiTypescript,
+  SiSpringboot,
+  SiDocker,
+  SiFlutter,
+  SiPostgresql,
+  SiFirebase,
+  SiRust,
+  SiDjango,
+  SiMysql,
+} from "react-icons/si";
 import { CgCPlusPlus } from "react-icons/cg";
-import { FaHtml5, FaCss3Alt } from "react-icons/fa";
-import { CiDatabase } from "react-icons/ci";
-import { BsCodeSlash, BsCpu, BsTools } from "react-icons/bs";
+import { FaRobot, FaChrome, FaAws } from "react-icons/fa";
+import { BsCodeSlash, BsCpu, BsTools, BsTerminal } from "react-icons/bs";
 import { VscServerEnvironment } from "react-icons/vsc";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,47 +29,53 @@ const skillCategories = [
     glowColor: "#dfb876",
     glowColorRgb: "223, 184, 118",
     items: [
-      { name: "Java", level: 92, color: "#e5c158", colorRgb: "229, 193, 88", icon: <DiJava /> },
-      { name: "JavaScript", level: 90, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiJavascript1 /> },
-      { name: "Python", level: 80, color: "#c59b27", colorRgb: "197, 155, 39", icon: <SiPython /> },
-      { name: "TypeScript", level: 75, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <SiTypescript /> },
-      { name: "C/C++", level: 70, color: "#d4af37", colorRgb: "212, 175, 55", icon: <CgCPlusPlus /> },
+      { name: "Java (17 / 21)", level: 92, color: "#e5c158", colorRgb: "229, 193, 88", icon: <DiJava /> },
+      { name: "Python", level: 88, color: "#c59b27", colorRgb: "197, 155, 39", icon: <SiPython /> },
+      { name: "JavaScript / TS", level: 88, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiJavascript1 /> },
+      { name: "Dart (Flutter)", level: 85, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <SiFlutter /> },
+      { name: "C++ / Rust", level: 74, color: "#d4af37", colorRgb: "212, 175, 55", icon: <CgCPlusPlus /> },
     ],
   },
   {
-    title: "Frontend & UI",
+    title: "Backend & Data",
     num: "02",
-    icon: <BsCpu />,
-    glowColor: "#e5c158",
-    glowColorRgb: "229, 193, 88",
-    items: [
-      { name: "React.js", level: 85, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiReact /> },
-      { name: "HTML5", level: 90, color: "#c59b27", colorRgb: "197, 155, 39", icon: <FaHtml5 /> },
-      { name: "CSS3 / Sass", level: 85, color: "#d4af37", colorRgb: "212, 175, 55", icon: <FaCss3Alt /> },
-    ],
-  },
-  {
-    title: "Backend & DB",
-    num: "03",
     icon: <VscServerEnvironment />,
     glowColor: "#c59b27",
     glowColorRgb: "197, 155, 39",
     items: [
-      { name: "Spring Boot", level: 88, color: "#d4af37", colorRgb: "212, 175, 55", icon: <SiSpringboot /> },
-      { name: "Node.js", level: 80, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiNodejs /> },
-      { name: "SQL / Databases", level: 85, color: "#e5c158", colorRgb: "229, 193, 88", icon: <CiDatabase /> },
-      { name: "MongoDB", level: 80, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <SiMongodb /> },
+      { name: "Spring Boot / Batch", level: 90, color: "#d4af37", colorRgb: "212, 175, 55", icon: <SiSpringboot /> },
+      { name: "Node.js / Express", level: 82, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiNodejs /> },
+      { name: "PostgreSQL / Supabase", level: 86, color: "#e5c158", colorRgb: "229, 193, 88", icon: <SiPostgresql /> },
+      { name: "Oracle / MySQL", level: 88, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <SiMysql /> },
+      { name: "Django / FastAPI / Mongo", level: 78, color: "#c59b27", colorRgb: "197, 155, 39", icon: <SiDjango /> },
     ],
   },
   {
-    title: "Tools & DevOps",
+    title: "Frontend, Mobile & Desktop",
+    num: "03",
+    icon: <BsCpu />,
+    glowColor: "#e5c158",
+    glowColorRgb: "229, 193, 88",
+    items: [
+      { name: "React.js / Vite / TS", level: 88, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiReact /> },
+      { name: "Flutter (Android / iOS / Web)", level: 86, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <SiFlutter /> },
+      { name: "Electron & Tauri v2", level: 80, color: "#e5c158", colorRgb: "229, 193, 88", icon: <SiRust /> },
+      { name: "Chrome Extensions (MV3)", level: 84, color: "#c59b27", colorRgb: "197, 155, 39", icon: <FaChrome /> },
+      { name: "TypeScript / Three.js / GSAP", level: 80, color: "#d4af37", colorRgb: "212, 175, 55", icon: <SiTypescript /> },
+    ],
+  },
+  {
+    title: "AI, Automation & Cloud",
     num: "04",
     icon: <BsTools />,
     glowColor: "#f3e5ab",
     glowColorRgb: "243, 229, 171",
     items: [
-      { name: "Git / GitHub", level: 90, color: "#dfb876", colorRgb: "223, 184, 118", icon: <DiGit /> },
-      { name: "Docker", level: 70, color: "#c59b27", colorRgb: "197, 155, 39", icon: <SiDocker /> },
+      { name: "Gemini / Ollama / Bedrock", level: 90, color: "#f3e5ab", colorRgb: "243, 229, 171", icon: <FaRobot /> },
+      { name: "Playwright / FFmpeg / Remotion", level: 85, color: "#dfb876", colorRgb: "223, 184, 118", icon: <BsTerminal /> },
+      { name: "Firebase / Firestore", level: 86, color: "#e5c158", colorRgb: "229, 193, 88", icon: <SiFirebase /> },
+      { name: "AWS (EC2/S3/Lambda)", level: 78, color: "#c59b27", colorRgb: "197, 155, 39", icon: <FaAws /> },
+      { name: "Docker & Git / CI-CD", level: 84, color: "#d4af37", colorRgb: "212, 175, 55", icon: <SiDocker /> },
     ],
   },
 ];
@@ -70,7 +86,7 @@ export default function SkillsDashboard() {
   useEffect(() => {
     if (!containerRef.current) return;
     const bars = containerRef.current.querySelectorAll(".skill-progress-bar");
-    
+
     const ctx = gsap.context(() => {
       bars.forEach((bar) => {
         const targetWidth = bar.getAttribute("data-level") + "%";
@@ -80,7 +96,7 @@ export default function SkillsDashboard() {
           ease: "power2.out",
           scrollTrigger: {
             trigger: bar,
-            start: "top 90%",
+            start: "top 92%",
             toggleActions: "play none none none",
           },
         });
