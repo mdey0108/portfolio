@@ -11,7 +11,7 @@ const socials = [
   { href: "https://github.com/mdey0108/",             Icon: AiFillGithub,    title: "GitHub" },
   { href: "https://x.com/trdevloafer",               Icon: AiOutlineTwitter, title: "Twitter" },
   { href: "https://www.linkedin.com/in/mdey0108/",   Icon: FaLinkedinIn,    title: "LinkedIn" },
-  { href: "https://www.instagram.com/dev_loafer/",   Icon: AiFillInstagram, title: "Instagram" },
+  { href: "https://www.instagram.com/dev._by._default/",   Icon: AiFillInstagram, title: "Instagram" },
 ];
 
 function Footer() {

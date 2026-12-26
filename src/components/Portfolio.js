@@ -254,7 +254,7 @@ function Portfolio() {
                   { href: "https://github.com/mdey0108/",           Icon: AiFillGithub,    title: "GitHub" },
                   { href: "https://x.com/trdevloafer",             Icon: AiOutlineTwitter, title: "Twitter" },
                   { href: "https://www.linkedin.com/in/mdey0108/", Icon: FaLinkedinIn,    title: "LinkedIn" },
-                  { href: "https://www.instagram.com/dev_loafer/", Icon: AiFillInstagram, title: "Instagram" },
+                  { href: "https://www.instagram.com/dev._by._default/", Icon: AiFillInstagram, title: "Instagram" },
                 ].map(({ href, Icon, title }) => (
                   <li key={href}>
                     <a href={href} target="_blank" rel="noreferrer"
@@ -314,7 +314,7 @@ function Portfolio() {
                 <ul className="about-list">
                   <li><ImPointRight /> Building Practical AI & Dev Tools <span className="purple-dim">(LLM gateways, C++ Notepad++ plugins, log analyzers, Chrome MV3 extensions)</span></li>
                   <li><ImPointRight /> Shipping Cross-Platform Apps <span className="purple-dim">(Flutter multi-tenant SaaS, offline puzzle games, zero-cost rural apps)</span></li>
-                  <li><ImPointRight /> Creating Tech Content & Memes <span className="purple-dim">(running autonomous 60 FPS Hindi/Hinglish tech pipelines @imatechboy & @dev_loafer)</span></li>
+                  <li><ImPointRight /> Creating Tech Content & Memes <span className="purple-dim">(running autonomous 60 FPS Hindi/Hinglish tech pipelines @imatechboy & @dev._by._default)</span></li>
                 </ul>
 
                 <button className="wisdom-btn" onClick={nextWisdom}>
